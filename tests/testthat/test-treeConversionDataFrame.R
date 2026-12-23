@@ -233,6 +233,44 @@ test_that("FromDataFrameNetwork order", {
 })
 
 
+test_that("as.Node.data.frame column name equals node name", {
+  x <- data.frame(
+    pathString = c("A", "A/foo"),
+    foo = "bar",
+    stringsAsFactors = FALSE
+  )
+  y <- as.Node(x)
+  expect_equal(y$name, "A")
+  expect_true(inherits(y$foo, "Node"))
+  expect_equal(y$foo$name, "foo")
+  expect_equal(y$foo$foo, "bar")
+
+  x_rev <- data.frame(
+    pathString = c("A/foo", "A"),
+    foo = c("bar", "baz"),
+    stringsAsFactors = FALSE
+  )
+  y_rev <- as.Node(x_rev)
+  expect_true(inherits(y_rev$foo, "Node"))
+  expect_equal(y_rev$foo$name, "foo")
+  expect_equal(y_rev$foo$foo, "bar")
+
+  x_deep <- data.frame(
+    pathString = c("A/B", "A/B/foo", "A/B/foo/C", "A/B/qux"),
+    foo = c("v1", "v2", "v3", "v4"),
+    stringsAsFactors = FALSE
+  )
+  y_deep <- as.Node(x_deep)
+  expect_true(inherits(y_deep$B$foo, "Node"))
+  expect_equal(y_deep$B$foo$C$foo, "v3")
+  expect_equal(y_deep$B$qux$foo, "v4")
+
+  y_lvl <- as.Node(x_deep, colLevels = list(NULL, "foo"))
+  expect_true(inherits(y_lvl$B$foo, "Node"))
+  expect_equal(y_lvl$B$foo$C$name, "C")
+})
+
+
 
 
 

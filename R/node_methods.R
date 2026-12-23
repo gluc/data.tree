@@ -307,8 +307,10 @@ Climb <- function(node, ...) {
 
     value <- mpath[[1]]
 
-    if (attribute == "name") child <- node[[value]]
-    else {
+    if (attribute == "name") {
+      if (length(value) == 1 && !is.na(value)) child <- node$children[[as.character(value)]]
+      else child <- NULL
+    } else {
       getA <- Get(node$children, attribute)
       child <- node$children[getA == value][[1]]
     }

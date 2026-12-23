@@ -62,6 +62,13 @@ test_that("Climb NULL", {
  
 })
 
+test_that("Climb ignores attributes matching name", {
+  n <- Node$new("A")
+  n$foo <- "bar"
+  expect_null(Climb(n, "foo"))
+  expect_null(Climb(n, "foo", "baz"))
+})
+
 
 test_that("Climb Equivalent", {
   data(acme)
