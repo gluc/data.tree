@@ -340,7 +340,7 @@ FromDataFrameTable <- function(table,
 
         #fill values on appropriate level
         for (mycol in colsToSet) {
-          if ( !( na.rm && is.na(myrow[[mycol]]) )) {
+          if ( !( na.rm && is.na(myrow[[mycol]]) ) && !(mycol %in% names(mynode$children)) ) {
             mynode[[mycol]] <- myrow[[mycol]]
           }
         }
@@ -351,7 +351,7 @@ FromDataFrameTable <- function(table,
 
     #put the rest in the leaf
     for (mycol in colsToSetForLeaf) {
-      if ( !( na.rm && is.na(myrow[[mycol]]) )) {
+      if ( !( na.rm && is.na(myrow[[mycol]]) ) && !(mycol %in% names(mynode$children)) ) {
         mynode[[mycol]] <- myrow[[mycol]]
       }
       #remove
